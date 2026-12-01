@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 CHEATS - PS5</title>
+<style>
+body{margin:0;background:#10091e;color:white;font-family:Arial}
+header{text-align:center;padding:35px;background:linear-gradient(135deg,#ed39ad,#6929d7)}
+nav{text-align:center;background:#211438;padding:18px}
+a{color:#ff8be3;text-decoration:none;margin:10px}
+main{max-width:850px;margin:auto;padding:25px}
+input{width:100%;padding:15px;background:#211438;color:white;border:1px solid #a34cff;border-radius:8px}
+.card{background:#211438;padding:20px;margin:15px 0;border-radius:12px;border-left:4px solid #ff39bd}
+button{background:#e82bb5;color:white;padding:12px;border:0;border-radius:8px;cursor:pointer}
+.status{color:#ffcb75}
+</style>
+</head>
+<body>
+<header>
+<h1>GTA 6 CHEATS - PS5</h1>
+<p>Kody na PlayStation 5 🎮</p>
+</header>
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="xbox.html">XBOX</a>
+<a href="pc.html">PC</a>
+</nav>
+
+<main>
+<h2>Wyszukiwarka kodów PS5</h2>
+<input id="search" placeholder="Szukaj kodów..." oninput="filter()">
+
+<div id="list">
+<div class="card">
+<h3>🚗 Samochody</h3>
+<p>Kody oczekują na oficjalne potwierdzenie.</p>
+<p class="status">NIEPOTWIERDZONE</p>
+</div>
+
+<div class="card">
+<h3>🔫 Broń</h3>
+<p>Kody oczekują na oficjalne potwierdzenie.</p>
+<p class="status">NIEPOTWIERDZONE</p>
+</div>
+
+<div class="card">
+<h3>🚓 Policja</h3>
+<p>Kody oczekują na oficjalne potwierdzenie.</p>
+<p class="status">NIEPOTWIERDZONE</p>
+</div>
+
+<div class="card">
+<h3>🦸 Postać</h3>
+<p>Kody oczekują na oficjalne potwierdzenie.</p>
+<p class="status">NIEPOTWIERDZONE</p>
+</div>
+</div>
+<p id="empty" hidden>Nie znaleziono wyników.</p>
+</main>
+
+<script>
+function filter(){
+let q=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+let count=0;
+cards.forEach(c=>{
+let show=c.innerText.toLowerCase().includes(q);
+c.style.display=show?"block":"none";
+if(show)count++;
+});
+document.getElementById("empty").hidden=count>0;
+}
+</script>
+</body>
+</html>

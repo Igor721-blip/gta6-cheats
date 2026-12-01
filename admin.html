@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 CHEATS - ADMIN</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#10091e;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:30px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#ed39ad,#6929d7);
+}
+header h1{font-size:35px}
+main{max-width:900px;margin:auto;padding:20px}
+.panel{
+ background:#211438;
+ border:1px solid #a34cff;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:25px;
+}
+input,select,textarea{
+ display:block;
+ width:100%;
+ padding:13px;
+ margin:12px 0;
+ background:#120b20;
+ color:white;
+ border:1px solid #a34cff;
+ border-radius:8px;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+ padding:11px 17px;
+ border:0;
+ border-radius:8px;
+ color:white;
+ background:#b52bd8;
+ cursor:pointer;
+ margin:4px;
+}
+button:hover{background:#e82bb5}
+.delete{background:#a51e42}
+.edit{background:#6138c9}
+.code-card{
+ background:#160e28;
+ padding:16px;
+ margin:12px 0;
+ border-left:4px solid #ed39ad;
+ border-radius:8px;
+ overflow-wrap:anywhere;
+}
+.status{color:#ffcb75;font-size:13px}
+nav{text-align:center;padding:15px;background:#211438}
+nav a{color:#ff8be3;text-decoration:none;margin:10px}
+#message{color:#ff8be3}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>👑 GTA 6 CHEATS</h1>
+<p>PANEL ADMINISTRATORA</p>
+</header>
+
+<nav>
+<a href="index.html">STRONA GŁÓWNA</a>
+<a href="ps5.html">PS5</a>
+<a href="xbox.html">XBOX</a>
+<a href="pc.html">PC</a>
+</nav>
+
+<main>
+
+<div class="panel">
+<h2>➕ Dodaj nowy kod</h2>
+
+<form id="codeForm">
+
+<input id="name" required
+placeholder="Nazwa kodu, np. Szybki samochód">
+
+<select id="platform" required>
+<option value="PS5">PlayStation 5</option>
+<option value="Xbox">Xbox</option>
+<option value="PC">PC</option>
+</select>
+
+<select id="category" required>
+<option value="samochody">Samochody</option>
+<option value="bron">Broń</option>
+<option value="policja">Policja</option>
+<option value="postac">Postać</option>
+<option value="inne">Inne</option>
+</select>
+
+<input id="code" required
+placeholder="Wpisz kod">
+
+<textarea id="description"
+placeholder="Opis kodu (opcjonalnie)"></textarea>
+
+<select id="status">
+<option value="Niepotwierdzony">Niepotwierdzony</option>
+<option value="Potwierdzony">Potwierdzony</option>
+<option value="Nie działa">Nie działa</option>
+</select>
+
+<button type="submit" id="submitButton">
+DODAJ KOD
+</button>
+
+<button type="button" onclick="cancelEdit()">
+ANULUJ EDYCJĘ
+</button>
+
+<p id="message"></p>
+
+</form>
+</div>
+
+<div class="panel">
+<h2>📋 Zarządzaj kodami</h2>
+<p id="counter">Liczba kodów: 0</p>
+<div id="codes"></div>
+</div>
+
+</main>
+
+<script>
+const STORAGE_KEY = "gta6Codes";
+
+let codes = loadCodes();
+let editingId = null;
+
+function loadCodes(){
+ try{
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  return Array.isArray(data) ? data : [];
+ }catch(e){
+  return [];
+ }
+}
+
+function saveCodes(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(codes));
+ renderCodes();
+}
+
+function showMessage(text){
+ document.getElementById("message").textContent=text;
+}
+
+document.getElementById("codeForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const item = {
+  id: editingId || (Date.now().toString()+Math.random().toString(16).slice(2)),
+  name: document.getElementById("name").value.trim(),
+  platform: document.getElementById("platform").value,
+  category: document.getElementById("category").value,
+  code: document.getElementById("code").value.trim(),
+  description: document.getElementById("description").value.trim(),
+  status: document.getElementById("status").value
+ };
+
+ if(!item.name || !item.code){
+  showMessage("Wypełnij wymagane pola.");
+  return;
+ }
+
+ if(editingId){
+  codes = codes.map(c=>c.id===editingId ? item : c);
+  showMessage("Kod został zaktualizowany!");
+ }else{
+  codes.push(item);
+  showMessage("Kod został dodany!");
+ }
+
+ cancelEdit(false);
+ saveCodes();
+});
+
+function renderCodes(){
+
+ const container=document.getElementById("codes");
+ container.replaceChildren();
+
+ document.getElementById("counter").textContent=
+ "Liczba kodów: "+codes.length;
+
+ if(codes.length===0){
+  container.textContent="Nie dodano jeszcze żadnych kodów.";
+  return;
+ }
+
+ codes.forEach(item=>{
+
+  const card=document.createElement("div");
+  card.className="code-card";
+
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+
+  const details=document.createElement("p");
+  details.textContent=
+  item.platform+" | "+item.category+" | "+item.status;
+
+  const code=document.createElement("p");
+  code.textContent="Kod: "+item.code;
+
+  const description=document.createElement("p");
+  description.textContent=item.description || "";
+
+  const edit=document.createElement("button");
+  edit.className="edit";
+  edit.textContent="EDYTUJ";
+  edit.onclick=()=>editCode(item.id);
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="USUŃ";
+  del.onclick=()=>deleteCode(item.id);
+
+  card.append(title,details,code,description,edit,del);
+  container.appendChild(card);
+ });
+}
+
+function editCode(id){
+ const item=codes.find(c=>c.id===id);
+ if(!item)return;
+
+ editingId=id;
+
+ document.getElementById("name").value=item.name;
+ document.getElementById("platform").value=item.platform;
+ document.getElementById("category").value=item.category;
+ document.getElementById("code").value=item.code;
+ document.getElementById("description").value=item.description;
+ document.getElementById("status").value=item.status;
+
+ document.getElementById("submitButton").textContent="ZAPISZ ZMIANY";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteCode(id){
+ if(!confirm("Czy na pewno usunąć ten kod?"))return;
+
+ codes=codes.filter(c=>c.id!==id);
+ saveCodes();
+ showMessage("Kod usunięty.");
+}
+
+function cancelEdit(clearMessage=true){
+ editingId=null;
+ document.getElementById("codeForm").reset();
+ document.getElementById("submitButton").textContent="DODAJ KOD";
+ if(clearMessage)showMessage("");
+}
+
+renderCodes();
+</script>
+
+</body>
+</html>
