@@ -61,17 +61,27 @@ button{background:#e82bb5;color:white;padding:12px;border:0;border-radius:8px;cu
 </main>
 
 <script>
-function filter(){
-let q=document.getElementById("search").value.toLowerCase();
-let cards=document.querySelectorAll(".card");
-let count=0;
-cards.forEach(c=>{
-let show=c.innerText.toLowerCase().includes(q);
-c.style.display=show?"block":"none";
-if(show)count++;
-});
-document.getElementById("empty").hidden=count>0;
+);
+
+        list.appendChild(card);
+    });
+
+    document.getElementById("empty").hidden =
+        filtered.length > 0;
 }
+
+function filter() {
+    renderCodes();
+}
+
+// Odświeżanie listy po zmianie danych w innej karcie
+window.addEventListener("storage", event => {
+    if (event.key === STORAGE_KEY) {
+        renderCodes();
+    }
+});
+
+renderCodes();
 </script>
 </body>
 </html>
