@@ -139,8 +139,134 @@ ANULUJ EDYCJĘ
 <script>
 const STORAGE_KEY = "gta6Codes";
 
+
 let codes = loadCodes();
 let editingId = null;
+
+// Automatyczne dodawanie przykładowej bazy kodów
+if (codes.length === 0) {
+    codes = [
+        {
+            id: "gta001",
+            name: "Maibatsu Boomazoom",
+            platform: "PS5",
+            category: "samochody",
+            code: "← ↑ → ↓ ← ← ↑ ←",
+            description: "Kombinacja na samochód. Wymaga potwierdzenia.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta002",
+            name: "MTL Pumper",
+            platform: "PS5",
+            category: "samochody",
+            code: "← ↑ → ↓ ← → → ↑",
+            description: "Kombinacja na pojazd. Wymaga potwierdzenia.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta003",
+            name: "HVY Bulldozer",
+            platform: "PS5",
+            category: "samochody",
+            code: "← ↑ → ↓ ← → → ↓",
+            description: "Kombinacja na pojazd. Wymaga potwierdzenia.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta004",
+            name: "Max Ammo",
+            platform: "PS5",
+            category: "bron",
+            code: "↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←",
+            description: "Przykładowa kombinacja amunicji.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta005",
+            name: "Infinite Ammo",
+            platform: "PS5",
+            category: "bron",
+            code: "↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓",
+            description: "Przykładowa kombinacja nieskończonej amunicji.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta006",
+            name: "No Reload",
+            platform: "PS5",
+            category: "bron",
+            code: "↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑",
+            description: "Przykładowa kombinacja bez przeładowania.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta007",
+            name: "Raise Heat Level",
+            platform: "PS5",
+            category: "policja",
+            code: "← ↓ → ↓ ↑ ↓ ↑",
+            description: "Przykładowa kombinacja poziomu poszukiwania.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta008",
+            name: "$250,000",
+            platform: "PS5",
+            category: "postac",
+            code: "↑ → ↓ ← ↑ ← ↓ →",
+            description: "Przykładowa kombinacja pieniędzy.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta009",
+            name: "Body Armor",
+            platform: "PS5",
+            category: "postac",
+            code: "↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓",
+            description: "Przykładowa kombinacja pancerza.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta010",
+            name: "Drunk",
+            platform: "PS5",
+            category: "postac",
+            code: "↑ ← → ↑ ↑ ← → ↑ ← →",
+            description: "Przykładowa kombinacja efektu upojenia.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta011",
+            name: "Cataclysm",
+            platform: "PS5",
+            category: "inne",
+            code: "↓ ↓ ↑ → → ↑ ← ← → →",
+            description: "Przykładowy kod specjalny.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta012",
+            name: "Dollhouse",
+            platform: "PS5",
+            category: "inne",
+            code: "↓ ↓ ↑ → → ↑ ← ← ↓ →",
+            description: "Przykładowy kod specjalny.",
+            status: "Niepotwierdzony"
+        },
+        {
+            id: "gta013",
+            name: "Faded Glory",
+            platform: "PS5",
+            category: "inne",
+            code: "↓ ↓ ↑ → → ↑ ← ← ← →",
+            description: "Przykładowy kod specjalny.",
+            status: "Niepotwierdzony"
+        }
+    ];
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(codes));
+}
 
 function loadCodes(){
  try{
