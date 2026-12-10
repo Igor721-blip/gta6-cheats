@@ -1,38 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GTA 6 CHEATS</title>
+
 <style>
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+
+body{
  margin:0;
  background:#10091e;
  color:white;
  font-family:Arial,sans-serif;
  text-align:center;
 }
-header {
- padding:65px 15px;
+
+header{
+ padding:55px 15px;
  background:linear-gradient(135deg,#ed39ad,#6929d7,#180b36);
 }
-h1 {font-size:55px;text-shadow:0 0 20px #ff39c9}
-nav {background:#211438;padding:18px}
-nav a {color:#ff8be3;text-decoration:none;margin:12px}
-.container {max-width:1000px;margin:auto;padding:30px}
-.grid {
+
+h1{
+ font-size:45px;
+ text-shadow:0 0 20px #ff39c9;
+}
+
+nav{
+ background:#211438;
+ padding:18px;
+}
+
+nav a{
+ color:#ff8be3;
+ text-decoration:none;
+ margin:12px;
+}
+
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:25px;
+}
+
+.grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
  gap:20px;
 }
-.card {
+
+.card{
  background:#211438;
  border:1px solid #a34cff;
  border-radius:15px;
- padding:35px 20px;
+ padding:25px 20px;
+ margin-bottom:15px;
 }
-.card a {
+
+.card a{
  display:inline-block;
  padding:13px 25px;
  background:#e82bb5;
@@ -41,10 +67,62 @@ nav a {color:#ff8be3;text-decoration:none;margin:12px}
  border-radius:8px;
  margin-top:15px;
 }
-.card a:hover {background:#7735eb}
-footer {padding:30px;background:#211438}
+
+.card a:hover{
+ background:#7735eb;
+}
+
+.cheat{
+ background:#211438;
+ border-left:4px solid #ed39ad;
+ border-radius:12px;
+ padding:18px;
+ margin:15px 0;
+ text-align:left;
+}
+
+.cheat h3{
+ color:#ff8be3;
+}
+
+.combo{
+ background:#10091e;
+ padding:12px;
+ border-radius:8px;
+ font-size:20px;
+ overflow-wrap:anywhere;
+}
+
+.status{
+ color:#ffcb75;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.search{
+ width:100%;
+ padding:15px;
+ margin:15px 0;
+ background:#211438;
+ border:1px solid #a34cff;
+ border-radius:8px;
+ color:white;
+ font-size:16px;
+}
+
+.category{
+ color:#ff8be3;
+ margin-top:35px;
+}
+
+footer{
+ padding:30px;
+ background:#211438;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
@@ -61,6 +139,7 @@ footer {padding:30px;background:#211438}
 </nav>
 
 <div class="container">
+
 <h2>🎮 Wybierz platformę</h2>
 
 <div class="grid">
@@ -84,12 +163,115 @@ footer {padding:30px;background:#211438}
 </div>
 
 </div>
+
+<h2>🔥 BAZA KODÓW GTA 6</h2>
+<p>Przykładowe kombinacje oczekujące na potwierdzenie.</p>
+
+<input
+ class="search"
+ id="search"
+ placeholder="🔍 Szukaj kodu..."
+ oninput="filterCodes()"
+>
+
+<div id="codeList"></div>
+
+<p id="empty" hidden>Nie znaleziono kodów.</p>
+
 </div>
 
 <footer>
 <p>GTA 6 CHEATS © 2026</p>
 <p>Nieoficjalna strona fanowska.</p>
 </footer>
+
+<script>
+
+const codes = [
+["Maibatsu Boomazoom","samochody","← ↑ → ↓ ← ← ↑ ←"],
+["MTL Pumper","samochody","← ↑ → ↓ ← → → ↑"],
+["HVY Bulldozer","samochody","← ↑ → ↓ ← → → ↓"],
+
+["Max Ammo","bron","↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←"],
+["Infinite Ammo","bron","↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓"],
+["No Reload","bron","↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑"],
+
+["Raise Heat Level","policja","← ↓ → ↓ ↑ ↓ ↑"],
+
+["$250,000","postac","↑ → ↓ ← ↑ ← ↓ →"],
+["Body Armor","postac","↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓"],
+["Drunk","postac","↑ ← → ↑ ↑ ← → ↑ ← →"],
+
+["Cataclysm","inne","↓ ↓ ↑ → → ↑ ← ← → →"],
+["Dollhouse","inne","↓ ↓ ↑ → → ↑ ← ← ↓ →"],
+["Faded Glory","inne","↓ ↓ ↑ → → ↑ ← ← ← →"]
+];
+
+const categories = {
+samochody:"🚗 SAMOCHODY",
+bron:"🔫 BROŃ",
+policja:"🚓 POLICJA",
+postac:"🦸 POSTAĆ",
+inne:"⭐ INNE"
+};
+
+function renderCodes(search=""){
+
+const list=document.getElementById("codeList");
+list.replaceChildren();
+
+let count=0;
+
+Object.keys(categories).forEach(category=>{
+
+const filtered=codes.filter(item=>
+item[1]===category &&
+item[0].toLowerCase().includes(search.toLowerCase())
+);
+
+if(filtered.length===0)return;
+
+const heading=document.createElement("h2");
+heading.className="category";
+heading.textContent=categories[category];
+
+list.appendChild(heading);
+
+filtered.forEach(item=>{
+
+const card=document.createElement("div");
+card.className="cheat";
+
+const title=document.createElement("h3");
+title.textContent=item[0];
+
+const combo=document.createElement("div");
+combo.className="combo";
+combo.textContent=item[2];
+
+const status=document.createElement("p");
+status.className="status";
+status.textContent="⚠ NIEPOTWIERDZONE – PRZYKŁADOWA KOMBINACJA";
+
+card.append(title,combo,status);
+list.appendChild(card);
+
+count++;
+
+});
+
+});
+
+document.getElementById("empty").hidden=count>0;
+}
+
+function filterCodes(){
+renderCodes(document.getElementById("search").value);
+}
+
+renderCodes();
+
+</script>
 
 </body>
 </html>
