@@ -269,3 +269,107 @@ renderCodes();
 
 </body>
 </html>
+body {
+    background: #10091e;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Neonowe światła */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 20% 30%, #ed39ad55, transparent 25%),
+        radial-gradient(circle at 80% 20%, #6929d755, transparent 30%),
+        radial-gradient(circle at 50% 80%, #ff39c933, transparent 35%);
+
+    animation: neonMove 12s ease-in-out infinite alternate;
+}
+
+/* Delikatna poświata */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            #ff39c90c 50%,
+            transparent 70%
+        );
+
+    background-size: 200% 200%;
+    animation: lightMove 8s linear infinite;
+}
+
+@keyframes neonMove {
+    0% {
+        transform: translate(-5%, -3%) scale(1);
+    }
+    50% {
+        transform: translate(4%, 5%) scale(1.1);
+    }
+    100% {
+        transform: translate(-3%, 2%) scale(1.05);
+    }
+}
+
+@keyframes lightMove {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 200% 50%;
+    }
+}
+
+/* Neonowy nagłówek */
+header {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 35px #ed39ad55;
+}
+
+/* Animacja tytułu */
+h1 {
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 10px #ff39c9;
+    }
+    to {
+        text-shadow:
+            0 0 15px #ff39c9,
+            0 0 35px #ed39ad,
+            0 0 55px #6929d7;
+    }
+}
+
+/* Delikatne podświetlenie kart */
+.card, .cheat {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover, .cheat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #ed39ad66;
+}
+
+/* Użytkownicy z ograniczeniem animacji */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
